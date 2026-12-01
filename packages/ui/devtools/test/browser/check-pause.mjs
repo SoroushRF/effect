@@ -123,7 +123,7 @@ await run("pause", async ({ browser, expect, failures, url }) => {
   await frame.getByRole("button", { name: "Close the inspector" }).click()
   await frame.getByRole("button", { name: "Open the Effect UI inspector" })
     .waitFor()
-  // The frame takes the launcher's size at the next rendered frame.
+  // The launcher can appear before ResizeObserver shrinks the iframe, leaving it over the cursor hit targets.
   await page.waitForFunction(() => {
     const frame = document.querySelector("iframe[data-effect-ui-devtools]")
     const root = frame.contentDocument.getElementById("root")
