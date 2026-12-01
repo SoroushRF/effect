@@ -448,9 +448,10 @@ const makeInternal = (options: Options, auto: boolean): Layer.Layer<never> =>
         const root = inner.documentElement
         raise(frame)
         // Wait until opening finishes, and ignore inspector elements to avoid a raise loop between inspectors.
+        // The composed path sees popovers in open shadow roots, such as the covers of a paused copy.
         const opened = (event: Event) => {
           if (
-            !(event.target as Element).matches(
+            !(event.composedPath()[0] as Element).matches(
               ":popover-open:not([data-effect-ui-devtools],[data-effect-ui-devtools-highlight])"
             ) || !frame.isConnected
           ) return
