@@ -448,7 +448,7 @@ const makeInternal = (options: Options, auto: boolean): Layer.Layer<never> =>
         const root = inner.documentElement
         raise(frame)
         // Wait until opening finishes, and ignore inspector elements to avoid a raise loop between inspectors.
-        // The composed path sees popovers in open shadow roots, such as the covers of a paused copy.
+        // Chromium composes the toggle of a popover opened with a source, such as a paused copy's covers in its shadow root.
         const opened = (event: Event) => {
           if (
             !(event.composedPath()[0] as Element).matches(
